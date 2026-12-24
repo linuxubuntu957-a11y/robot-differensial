@@ -30,3 +30,8 @@ class PID:
         if output == limited or output * error < 0:
             self.integral = integral
         return limited
+
+    def reset(self):
+        """Kosongkan state, misalnya setelah emergency stop."""
+        self.integral = 0.0
+        self.prev_error = None

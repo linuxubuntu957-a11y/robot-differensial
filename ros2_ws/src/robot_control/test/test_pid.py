@@ -28,3 +28,11 @@ def test_integral_tidak_windup():
     for _ in range(100):
         pid.update(10.0, 0.0, 0.1)
     assert pid.integral == 0.0
+
+
+def test_reset():
+    pid = PID(kp=1.0, ki=1.0)
+    pid.update(1.0, 0.0, 0.5)
+    pid.reset()
+    assert pid.integral == 0.0
+    assert pid.prev_error is None
