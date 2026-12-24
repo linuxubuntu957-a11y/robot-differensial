@@ -36,3 +36,10 @@ def test_reset():
     pid.reset()
     assert pid.integral == 0.0
     assert pid.prev_error is None
+
+
+def test_integral_tidak_windup_negatif():
+    pid = PID(kp=1.0, ki=1.0, output_limit=5.0)
+    for _ in range(100):
+        assert pid.update(-10.0, 0.0, 0.1) == -5.0
+    assert pid.integral == 0.0
