@@ -15,3 +15,16 @@ def test_integral_terakumulasi():
 def test_dt_tidak_valid():
     with pytest.raises(ValueError):
         PID(kp=1.0).update(1.0, 0.0, 0.0)
+
+
+def test_keluaran_dibatasi():
+    pid = PID(kp=10.0, output_limit=5.0)
+    assert pid.update(10.0, 0.0, 0.1) == 5.0
+    assert pid.update(-10.0, 0.0, 0.1) == -5.0
+
+
+def test_integral_tidak_windup():
+    pid = PID(kp=1.0, ki=1.0, output_limit=5.0)
+    for _ in range(100):
+        pid.update(10.0, 0.0, 0.1)
+    assert pid.integral == 0.0
